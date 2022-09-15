@@ -1,27 +1,27 @@
 ## Overview
-The goal of LLFI wiki page is to provide instructions for you to get started with LLFI and customize LLFI based on your requirement.
+The goal of LLTFI wiki page is to provide instructions for you to get started with LLTFI and customize LLTFI based on your requirement.
 
-## User Guides for those new to LLFI
+## User Guides for those new to LLTFI
 
-[[High Level Description of the Steps in LLFI]]
+[[High Level Description of the Steps in LLTFI]]
 
-Describes the steps in using LLFI, their purpose and their input/output dependencies
+Describes the steps in using LLTFI, their purpose and their input/output dependencies
 
-[[ Get Started with LLFI using the GUI | Get Started with using LLFI with GUI]]
+[[ Get Started with LLTFI using the GUI | Get Started with using LLTFI with GUI]]
 
-Describes the steps in using LLFI with the GUI
+Describes the steps in using LLTFI with the GUI
 
-[[ Get Started with LLFI using the WEB GUI | Get Started with using LLFI with WEB GUI]]
+[[ Get Started with LLTFI using the WEB GUI | Get Started with using LLTFI with WEB GUI]]
 
-Describes the steps in using LLFI with the WEB GUI
+Describes the steps in using LLTFI with the WEB GUI
 
-[[Get Started with LLFI using the command line|Get Started with LLFI Using Command Line]]
+[[Get Started with LLTFI using the command line|Get Started with LLTFI Using Command Line]]
    
 Discusses how to use provided utilities (scripts) to perform fault injections from the command line.
 
 [[How to Run the Fault Injection Experiment without Script|How-to-Run-the-Fault-Injection-Experiment-without-Script]]
     
-Describes the overall working flow of LLFI. This is good for you to understand how LLFI works, and it is a good start when you want to replace certain scripts with your own version.
+Describes the overall working flow of LLTFI. This is good for you to understand how LLTFI works, and it is a good start when you want to replace certain scripts with your own version.
 
 [[Analyze Error Propagation at the LLVM Bitcode level |Generate-Analyse-Traces]]
 
@@ -29,7 +29,7 @@ Describes the input necessary to create program instruction traces, and how to u
 
 [[Failure Auto Scan and Batch Mode Scripts|Failure-Auto-Scan-and-Batch-Mode-Scripts]]
 
-Describe how to use auto scan tools of LLFI to find applicable failure modes and how to use batch mode script to inject a list of software failures.
+Describe how to use auto scan tools of LLTFI to find applicable failure modes and how to use batch mode script to inject a list of software failures.
 
 ### Documentation for some custom fault injection instruction/register selectors and injectors
 * [[How to Use llfiindex Fault Injection Instruction Selector|How-to-Use-llfiindex-Fault-Injection-Instruction-Selector]]
@@ -37,7 +37,7 @@ Describe how to use auto scan tools of LLFI to find applicable failure modes and
   Describes a fault injection instruction selector named `llfiindex`, the instruction selector allows users to specify certain instruction(s) (variable(s)) as fault injection targets and only inject faults to the specified instruction(s).
 
 ## Programming Documentation
-For those who want to develop custom functions to customize LLFI.
+For those who want to develop custom functions to customize LLTFI.
 
 [[How to Create a Custom Instruction or Register Selector|How-to-Create-a-Custom-Instruction-or-Register-Selector]]
 
@@ -51,18 +51,6 @@ Describes how to create a customized fault injector. The fault injector is used 
     
 Describes how to change the execution cycles of certain instructions types. Note the 'change' here means changes in the statistics, rather than changes in the 'real' execution cycles.
 
-[[Using FIDL to create a Custom Software Fault Injector and a Custom Instruction Selector]]
+[[How to Use the Test Suite of LLTFI|Test-Suite-for-Regression-Test]]
 
-Describes the FIDL tool and how it integrates with LLFI. The FIDL tool automatically generates a custom software fault injector and a custom instruction selector from a FIDL yaml file.
-
-[[How to Use the Test Suite of LLFI|Test-Suite-for-Regression-Test]]
-
-Describes how to use the test suite of LLFI. Regression test is required for developing LLFI whenever new changes are added to the repository.
-
-## Tutorials
-
-Tutorial activities involving LLFI have been conducted at two conference venues, information linked below.
-
-[ISSRE 2019](https://github.com/DependableSystemsLab/LLFI/tree/master/tutorials/ISSRE19)
-
-[DSN 2017](https://github.com/DependableSystemsLab/LLFI/wiki/DSN-2017-Tutorial-Activity)
+Describes how to use the test suite of LLTFI. Regression test is required for developing LLTFI whenever new changes are added to the repository.
