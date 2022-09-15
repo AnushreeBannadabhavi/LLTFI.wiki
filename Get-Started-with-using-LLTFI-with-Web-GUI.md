@@ -1,58 +1,81 @@
-##Overview
-Here we describe the procedure for performing fault injections in LLFI using the Web GUI. We provide step-by-step instructions to inject fault and to view the results. The process differs slightly for Hardware/Software Injection and the differences are described below.
+## Dependencies: ##
+Nodejs.
+webpack
 
-##Fault Injection Procedure using the GUI
+## Steps to set up the development environment: ##
+1. Download NodeJs (v10.19.0)
+2. Install libraries: Go to the web-app directory and run "npm install". The required versions can be found in package.json file.
+3. Install Webpack: In the same directory as step 3, run "sudo npm install -g webpack".
+4. Configurate the LLFI root path for the server:   
+The program uses the environment variable `$llfibuild` as the path of the llfi build directory.  
+You can set the environment variable `$llfibuild` in your system to point it to the LLFI build directory in your local machine.   
+
+**Start the server:**
+Go to the /web-app/server folder and run "node server.js"  
+
+**Start the front-end dev tool:**
+Go to the web-app directory and run "webpack" or "webpack -w"   
+
+
+
+## Overview of the Web Application ## 
+
+Reference: [LLFI Web GUI](https://github.com/DependableSystemsLab/LLFI/wiki/Get-Started-with-using-LLFI-with-Web-GUI)
+
+The procedure for performing fault injections in LLTFI and view results using the Web GUI is described below.
+
+### Fault Injection Procedure using the GUI ###
+
 The first step is to select the target program for fault injection. The user can upload any standalone C/C++ source file by selecting; File->Open File.
 
-The figure below is a screenshot for opening a single file. 
+The figure below is a screenshot for opening a single file.
 
-![fileUpload](https://s14.postimg.org/ynb8tj1jl/image.png)
+![Alt text](web-gui-images/fileUpload.png?raw=true)
 
-The procedure contains the following steps once the file or project is uploaded: 
+Once the file is uploaded:
 
-**1) Compile To IR**: If a C/C++ source file or project is uploaded then click on the "Compile To IR" button. When the program is successfully compiled, a success message with the name of IR file that is created will be displayed. The figure below is a screenshot of a successful completion of "Compile To IR".
+1) **Compile To IR**: After a C/C++ source file is uploaded, click on the "Compile To IR" button. When the program is successfully compiled, a success message with the name of IR file that is created will be displayed. The figure below is a screenshot of the successful completion of the "Compile To IR" step.
 
-![CompileToIR](https://s12.postimg.org/n4r9nc1z1/image.png)
+![Alt text](web-gui-images/CompileToIR.png?raw=true)
 
-**2) Instrument**: Once the intermediate representation (IR) file is created click on "Instrument" button. The instrument dialog box will open, where the user can select the configuration parameters (input.yaml).
+2) **Instrument**: Once the intermediate representation (IR) file is created, click on the "Instrument" button. The instrument dialog box will open, where the user can select the configuration parameters (input.yaml).
 
-For Hardware Faults Injection, select "Hardware Injection", then select the Instruction Type, Register Location and trace options before clicking the "Instrument" button in the dialog box. The figure below is an example of the Hardware Faults Instrument interface.
+For Hardware Faults Injection, select "Hardware Injection", then select the Instruction Type, Register Location and trace options and then click the "Instrument" button in the dialog box. The figure below is an example of the Hardware Faults Instrument interface.
 
-![Instrument-hardware1](https://s21.postimg.org/41i8clulz/3_1.png)
-![Instrument-hardware2](https://s14.postimg.org/fem7pcrtt/3_2.png)
+![Alt text](web-gui-images/Instrument.png?raw=true)
 
-For Software Failures Injection, select "Software Injection", then select one of the failures types and trace options before clicking the "Instrument" button in the dialog box. Available software failures are scanned using [Software Failure Auto Scan](https://github.com/DependableSystemsLab/LLFI/wiki/Failure-Auto-Scan-and-Batch-Mode-Scripts#2-software-failure-auto-scan). If more than one software failures are selected, only the first selection will be used. The figure below is an example of the Software Failures Instrument interface.
+<!--For Software Failures Injection, select "Software Injection", then select one of the failure types and trace options before clicking the "Instrument" button in the dialog box. Available software failures are scanned using Software Failure Auto Scan. If more than one software failure is selected, only the first selection will be used. The figure below is an example of the Software Failures Instrument interface.
 
-![Instrument-software](https://s21.postimg.org/wizipij3r/3_3.png)
+Instrument-software######### -->
 
-**3) Profiling**:After instrumentation, click on the "Profiling" button. However if the program requires any command line inputs, provide them in the "Command Line Input" text box before clicking "Profiling". Profiling displays the No.of.Index and No.of.Cycle on the Profiling Status tab in the bottom pane. 
+3) **Profiling**: After instrumentation, click on the "Profiling" button. If the program requires any command line inputs, provide them in the "Command Line Input" text box before clicking "Profiling".
 
-The figure below is a successful completion of hardware faults profiling.
+The figure below is the successful completion of hardware fault profiling.
 
-![Profiling](https://s15.postimg.org/lv4gbc25n/image.png)
+![Alt text](web-gui-images/Profiling.png?raw=true)
 
-**4) Runtime Options**: Click on the "Runtime Options" to configure the fault injection. The user can also save the profile by checking the "Save Profile" checkbox before clicking "Submit". If the user uploaded a .yaml file with the runtime options then this step could be skipped. Click on the "Delete Run" button to delete a runtime option. 
+4) **Runtime Options**: Click on the "Runtime Options" button to configure the fault injection. The user can also save the profile by checking the "Save Profile" checkbox before clicking "Submit". Click on the "Delete Run" button to delete a runtime option.
 
-For Hardware Faults Injection, the user should provide Number of Runs and Fault injection type (mandatory), while other inputs are optional. The figure below is a screenshot of the Hardware Runtime Options interface.
+For Hardware Fault Injection, the user should provide the 'Number of Runs' and 'Fault injection type' (mandatory), while other inputs are optional. The figure below is a screenshot of the Hardware Runtime Options interface.
 
-![RuntimeOption-hardware1](https://s16.postimg.org/bzo4uhozp/5_1.png)
-![RuntimeOption-hardware2](https://s17.postimg.org/kaslovt7z/5_2.png)
+![Alt text](web-gui-images/RuntimeOptions.png?raw=true)
 
-For Software Failures Injection, the user should provide Number of Runs (mandatory), while other inputs are optional. The figure below is a screenshot of the **Single** Software Runtime Options interface.
+<!-- For Software Failures Injection, the user should provide the Number of Runs (mandatory), while other inputs are optional. The figure below is a screenshot of the Single Software Runtime Options interface.
 
-![RuntimeOption-software](https://s13.postimg.org/bvkftjkev/5_3.png)
+RuntimeOption-software########## -->
+
+5) **Fault Injection**: Click on the "Inject Fault" button to perform fault injection. When fault injection is completed click on the "Fault Injection Status" and "Fault Summary" tabs to view the result of the fault injections.
+
+The figure below is a screenshot of the completion of a Hardware "Inject Fault", you can also see the "Fault Injection Status" table in the figure.
+
+![Alt text](web-gui-images/InjectFault.png?raw=true)
+![Alt text](web-gui-images/InjectFault2.png?raw=true)
+
+6) **Trace Graph**: Select one or more traces from the "Fault Injection Status" tabs. Click on the "Trace Graph" button and a trace graph window will pop up. The trace graph contains the flow of the LLVM IR instructions, and the mapping information of LLVM IR instructions to the C source code (if applicable).
+
+![Alt text](web-gui-images/TraceGraph.png?raw=true)
+
+**SDC Option**: By default, the SDC's are reported by making a diff between the std_outputfile and the golden_output. The user can customize the way SDC is generated by writing a script and providing the path of the script to the environment variable COMPARE.
 
 
-**5) Fault Injection**: Click on the "Inject Fault" button to perform fault injection. When fault injection is completed click on the "Fault Injection Status" and "Fault Summary" tabs to view the result of the fault injections. 
 
-The figure below is a screenshot of a completion of a Hardware "Inject Fault", you can also see the "Fault Injection Status" table in the figure.
-
-![FaultInjection](https://s18.postimg.org/xcvien2uh/image.png)
-
-**6) Trace Graph**: Select one or more traces from the "Fault Injection Status" tabs. Click on the "Trace Graph" button and a trace graph window will pop up. The trace graph contains the flow of the LLVM IR instructions, and the mapping information of LLVM IR instructions to the C source code (if applicable). The trace graph will be downloaded in a pdf format.
-
-![TraceGraph-1](https://s21.postimg.org/9vzzzfgtz/7_1.png)
-![Tracegraph-2](https://s22.postimg.org/ehxls3fld/7_2.png)
-
-###SDC Option:
-By default the SDC's are reported by making a diff between the `std_outputfile` and the `golden_output`. The user can customize the way SDC are generated by writing a script and provide the path of the script to the environment variable `COMPARE`.
