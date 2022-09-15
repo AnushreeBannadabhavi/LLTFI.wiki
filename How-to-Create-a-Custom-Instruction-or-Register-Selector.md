@@ -43,7 +43,7 @@ For Hardware Faults, usually the input.yaml is already enough to describe the fa
 Same as Hardware Fault Instruction Selector
 
 3. **Implement `void getCompileTimeInfo(std::map<std::string, std::string>& info)`**
-For Software Fault Instruction Selectors, we may need more information here since the custom instruction selector may not be configurable through input.yaml, so that one can not have enough description about the fault model from input.yaml. In this case, it is programmer's responsibility to expose the description of the fault model and this method is where generate such information. Here is an example from a software fault instruction selector shipped with LLFI:
+For Software Fault Instruction Selectors, we may need more information here since the custom instruction selector may not be configurable through input.yaml, so that one can not have enough description about the fault model from input.yaml. In this case, it is programmer's responsibility to expose the description of the fault model and this method is where generate such information. Here is an example from a software fault instruction selector shipped with LLTFI:
 	```
 info["failure_class"] = "API";
 info["failure_mode"] = "BufferOverflow";
@@ -56,11 +56,11 @@ info["injector"] = "ChangeValueInjector";
 
 6. Run passes with the custom instruction selector. You need to use the option `-custominstselector -fiinstselectorname <name given in step 2>` to invoke the custom instruction selector.
 
-Note for both Hardware and Software Fault Instruction Selectors, **_info["injector"]_** is only used for the ease of user, LLFI won't select ***fault type*** ***(fi_type)*** depends on the content under this key.
+Note for both Hardware and Software Fault Instruction Selectors, **_info["injector"]_** is only used for the ease of user, LLTFI won't select ***fault type*** ***(fi_type)*** depends on the content under this key.
 
-There is a sample instruction selector in _SampleFIInstselector.cpp_, and a LLFI index based instruction selector in _LLFIIndexFIInstSelector.cpp_. Play with them first to get an idea.
+There is a sample instruction selector in _SampleFIInstselector.cpp_, and a LLTFI index based instruction selector in _LLFIIndexFIInstSelector.cpp_. Play with them first to get an idea.
 
-[GUI] To get the custom instruction selector to show up in the LLFI GUI, add the name of the selector, exactly as registered, to the file LLFI_SRC_ROOT/gui/config/customInstruction_list.txt (for Hardware Fault) or LLFI_SRC_ROOT/gui/config/customSoftwareFault_list.txt (for Software Fault).
+[GUI] To get the custom instruction selector to show up in the LLTFI GUI, add the name of the selector, exactly as registered, to the file LLFI_SRC_ROOT/gui/config/customInstruction_list.txt (for Hardware Fault) or LLFI_SRC_ROOT/gui/config/customSoftwareFault_list.txt (for Software Fault).
 
 [FIDL] Alternatively, use the [FIDL tool](https://github.com/DependableSystemsLab/LLFI/wiki/Using-FIDL-to-create-a-Custom-Software-Fault-Injector-and-a-Custom-Instruction-Selector) to generate a Custom Software Fault Injector and a Custom Instruction Selector instead.
 
@@ -76,4 +76,4 @@ There is a sample instruction selector in _SampleFIInstselector.cpp_, and a LLFI
 
 5. There is a sample register selector in _SampleFIRegSelector.cpp_. Play it first to get an idea.
 
-6. [GUI] To get the custom register selector to show up in the LLFI GUI, add the name of the selector, exactly as registered, to the file `LLFI_SRC_ROOT/gui/config/customRegister_list.txt` (hardware injection only).
+6. [GUI] To get the custom register selector to show up in the LLTFI GUI, add the name of the selector, exactly as registered, to the file `LLFI_SRC_ROOT/gui/config/customRegister_list.txt` (hardware injection only).

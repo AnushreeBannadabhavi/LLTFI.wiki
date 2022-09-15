@@ -1,10 +1,10 @@
 ### Overview
-This page describes the processes and commands used to generate LLFI instruction traces, as well as how to use the LLFI tool set to analyse traces. The instruction trace is the dumped runtime value of all instructions in the provided program.
+This page describes the processes and commands used to generate LLTFI instruction traces, as well as how to use the LLTFI tool set to analyse traces. The instruction trace is the dumped runtime value of all instructions in the provided program.
 
 ## Generate Program Traces
 The first step required is to run the instrument/profile/injectfault script on your target program with the -tracingPropagation option within the input.yaml file. Detailed options are listed in the _bin/intput_masterlist.yaml_ file.
 
-This will tell the LLFI to modify the LLVM IR of your target program, inserting function calls to output tracing information every time an instruction executes.
+This will tell the LLTFI to modify the LLVM IR of your target program, inserting function calls to output tracing information every time an instruction executes.
 
 After the injectfault script has completed, the llfi generated directories will contain a single "Golden Trace" and a series of "Faulty Traces" depending on what options you specified in input.yaml. The "Golden Trace" exists in the _baseline/_ directory, and the "Faulty Traces" exist in the _llfi_stat_output/_ directory.
 
@@ -13,7 +13,7 @@ Below are examples of two traces: the first is golden trace, and the second is f
 ![Golden trace](images/goldenTrace.png)  ![Fault injection trace](images/faultyTrace.png)
 
 ## Analysis Tools
-LLFI provides a few tools, in the form of python scripts to analyse program traces. They are:
+LLTFI provides a few tools, in the form of python scripts to analyse program traces. They are:
 
 1). tracediff: This script will take as input 1 golden trace file, and 1 faulty trace file and output to stdout a compacted summary of the differences of fault injection trace from golden trace, separated into Data and Control Differences. A Data difference is where the same instruction executes at the same time in both the golden and faulty traces, but its value is different. A Control difference is where the fault injection run's program runtime control flow deviates from golden run.
 `tracediff [goldenTraceFile] [faultyTraceFile] > [traceDiffReportFile]`

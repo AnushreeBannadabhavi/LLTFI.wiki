@@ -1,7 +1,7 @@
 
 Goal
 ------
-When using LLFI for fault injections, a user may want to learn which type of failures is applicable to a targeting program before he or she starts the fault injection simulation. This requires LLFI to be able to scan the targeting program and return the applicable instruction selector, register selector and fault injector automatically. Besides, after a list of applicable failure modes being returned, the user may want to run simulation with each failure mode one by one. To fulfill these demands, LLFI provides following commands:
+When using LLTFI for fault injections, a user may want to learn which type of failures is applicable to a targeting program before he or she starts the fault injection simulation. This requires LLTFI to be able to scan the targeting program and return the applicable instruction selector, register selector and fault injector automatically. Besides, after a list of applicable failure modes being returned, the user may want to run simulation with each failure mode one by one. To fulfill these demands, LLTFI provides following commands:
 
 * HardwareFailureAutoScan
 * SoftwareFailureAutoScan
@@ -12,7 +12,7 @@ When using LLFI for fault injections, a user may want to learn which type of fai
 Failure Auto Scanners
 ------
 ###1. Hardware Failure Auto Scan
-***HardwareFailureAutoScan***  will scan all the hardware fault instruction selectors, hardware fault register selectors and hardware fault injectors registered in LLFI. This command is independent from the targeting IR since hardware faults are applicable for all programs. However, one targeting IR as argument is still required to determine the working directory to save the output and keep the format unified.
+***HardwareFailureAutoScan***  will scan all the hardware fault instruction selectors, hardware fault register selectors and hardware fault injectors registered in LLTFI. This command is independent from the targeting IR since hardware faults are applicable for all programs. However, one targeting IR as argument is still required to determine the working directory to save the output and keep the format unified.
 ```
 <LLFI_BUILD_ROOT>/bin/HardwareFailureAutoScan --help
 Usage: HardwareFailureAutoScan [OPTIONS] <source IR file>
@@ -43,7 +43,7 @@ regSelMethod:
 ```
 
 ###2. Software Failure Auto Scan
-***SoftwareFailureAutoScan*** scans all the software failures supported by LLFI (a software failure is a bundle of software instruction selector, software register selector and software fault injector), and return all the applicable software failure modes for the targeting program. By default, this will also generate a master input.yaml file which contains all the applicable failure modes to be utilized by the batch mode scripts. 
+***SoftwareFailureAutoScan*** scans all the software failures supported by LLTFI (a software failure is a bundle of software instruction selector, software register selector and software fault injector), and return all the applicable software failure modes for the targeting program. By default, this will also generate a master input.yaml file which contains all the applicable failure modes to be utilized by the batch mode scripts. 
 ```
 <LLFI_BUILD_ROOT>/bin/SoftwareFailureAutoScan 
 Usage: SoftwareFailureAutoScan [OPTIONS] <source IR file>
@@ -157,18 +157,18 @@ SoftwareFailureAutoScan returns a list of applicable software failure modes, the
 * batchProfile
 * batchInjectfault
 
-Each one corresponds one standard step of LLFI. 
+Each one corresponds one standard step of LLTFI. 
 
 **NOTE: batch mode script only support multiple software failures, multiple hardware instruction selectors or register selectors in single input.yaml are not supported.**
 
 ###1. batchInstrument
 ***batchInstrument*** accepts one targeting IR path and requires an input.yaml file under the IR directory. It will make **a new subdirectory** under the IR directory for **each software failure** which are listed in the input.yaml (the one under the same directory of targeting IR.
 
-Each new directory will contain all the files under the original targeting IR directory, which should include IR file, input files, etc. And a new input.yaml file will be created in each new directory with only ONE specific software failure selected in it. *So each subdirectory will have sufficient files to run standard LLFI scripts independently.* Then for each subdirectory, standard LLFI **instrument** script will be called to process the IR code for each software failure mode. However, users can also use **batchProfile** and **batchInjectfault** to stick on batch mode for following steps.
+Each new directory will contain all the files under the original targeting IR directory, which should include IR file, input files, etc. And a new input.yaml file will be created in each new directory with only ONE specific software failure selected in it. *So each subdirectory will have sufficient files to run standard LLTFI scripts independently.* Then for each subdirectory, standard LLTFI **instrument** script will be called to process the IR code for each software failure mode. However, users can also use **batchProfile** and **batchInjectfault** to stick on batch mode for following steps.
 
 The naming rule of the created subdirectories is: **llfi-< software failure mode name >/**.
 
-***batchInstrument*** also accepts all the options of standard instrument. All these options will be passed to standard LLFI **instrument** script and be used when standard instrument script is called.
+***batchInstrument*** also accepts all the options of standard instrument. All these options will be passed to standard LLTFI **instrument** script and be used when standard instrument script is called.
 
 Example of running ***batchInstrument*** on the test program under: `<LLFI_BUILD_ROOT>/test_suite/BatchMode/NoOpen_API_WrongMode_API_BufferUnderflow_API/`
 
@@ -207,21 +207,21 @@ NoOpen_API_WrongMode_API_BufferUnderflow_API/
 ```
 
 ###2. batchProfile
-***batchProfile*** follows the same manner of standard LLFI *profile* script, except the user should not specify `./llfi/<targeting_IR_name>-profiling.exe <input_arguments>` but `<targeting_IR_name> <input_arguments>` directly. Note this script should be called in the directory of the original IR file, not the subdirectories created by batchInstrument.
+***batchProfile*** follows the same manner of standard LLTFI *profile* script, except the user should not specify `./llfi/<targeting_IR_name>-profiling.exe <input_arguments>` but `<targeting_IR_name> <input_arguments>` directly. Note this script should be called in the directory of the original IR file, not the subdirectories created by batchInstrument.
 
 Here is an example of using batchProfile upon `<LLFI_BUILD_ROOT>/test_suite/BatchMode/NoOpen_API_WrongMode_API_BufferUnderflow_API/`:
 ```
 <LLFI_BUILD_ROOT>/bin/batchProfile memcpy1.ll
 ```
 
-This script will call standard LLFI **profile** script for each subdirectory one by one.
+This script will call standard LLTFI **profile** script for each subdirectory one by one.
 
 ###3. batchInjectfault
-***batchInjectfault*** follows the same manner of standard LLFI *injectfault* script, except the user should not specify `./llfi/<targeting_IR_name>-faultinjection.exe <input_arguments>` but `<targeting_IR_name> <input_arguments>` directly. Note this script should be called in the directory of the original IR file, not the subdirectories created by batchInstrument.
+***batchInjectfault*** follows the same manner of standard LLTFI *injectfault* script, except the user should not specify `./llfi/<targeting_IR_name>-faultinjection.exe <input_arguments>` but `<targeting_IR_name> <input_arguments>` directly. Note this script should be called in the directory of the original IR file, not the subdirectories created by batchInstrument.
 
 Here is an example of using batchProfile upon `<LLFI_BUILD_ROOT>/test_suite/BatchMode/NoOpen_API_WrongMode_API_BufferUnderflow_API/`:
 ```
 <LLFI_BUILD_ROOT>/bin/batchInjectfault memcpy1.ll
 ```
 
-This script will call standard LLFI **injectfault** script for each subdirectory one by one. After fault injection, each subdirectory contains the results and statistics file same to using standard LLFI scripts.
+This script will call standard LLTFI **injectfault** script for each subdirectory one by one. After fault injection, each subdirectory contains the results and statistics file same to using standard LLTFI scripts.

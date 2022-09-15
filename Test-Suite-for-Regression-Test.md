@@ -1,9 +1,9 @@
 ##1. Get Started
-LLFI Test Suite is a regression test suite designed to test the integrity of LLFI. It checks functions of LLFI including: Custom Hardware Fault Injections, Software Failure Injections, Trace Propagation Analysis Tools, etc. New test cases and new programs should be incorporated in future along the development of LLFI. And regression test should be done whenever the source code is changed to make sure original functions are not corrupted. 
+LLTFI Test Suite is a regression test suite designed to test the integrity of LLTFI. It checks functions of LLTFI including: Custom Hardware Fault Injections, Software Failure Injections, Trace Propagation Analysis Tools, etc. New test cases and new programs should be incorporated in future along the development of LLTFI. And regression test should be done whenever the source code is changed to make sure original functions are not corrupted. 
 
-Current LLFI test suite tests only the command line interface of LLFI. The GUI of LLFI is not included in this suite.
+Current LLTFI test suite tests only the command line interface of LLTFI. The GUI of LLTFI is not included in this suite.
 
-The test suite of LLFI is placed at `<LLFI_DST_ROOT>/test_suite/`. 
+The test suite of LLTFI is placed at `<LLFI_DST_ROOT>/test_suite/`. 
 
 ###Fault Injection Test on One Test Case:
 ####First is a sample example of using the test suite to test a hardware fault injection test case: **insttype**.
@@ -24,7 +24,7 @@ This command will copy the test programs' IR code for test case: **insttype** in
 ```
 python3 <LLFI_DST_ROOT>/test_suite/SCRIPTS/inject_prog.py 1 insttype
 ```
-This command start an fault injection test on test case **insttype**, under the following directory: `<LLFI_DST_ROOT>/test_suite/HardwareFaults/insttype/`, with **one thread**. This command will initiate LLFI command: **instrument**, **profile** and **injectfault** to inject faults into the program which has been copied to the directory of *insttype*, with an **input.yaml** comes along with *insttype*.
+This command start an fault injection test on test case **insttype**, under the following directory: `<LLFI_DST_ROOT>/test_suite/HardwareFaults/insttype/`, with **one thread**. This command will initiate LLTFI command: **instrument**, **profile** and **injectfault** to inject faults into the program which has been copied to the directory of *insttype*, with an **input.yaml** comes along with *insttype*.
 
 **You may encounter errors in the fault injection executable during this stage. These failures are due to the injection itself. Whether the injection is done correctly or not is determined in the next stage.**
 
@@ -134,10 +134,10 @@ If everything works fine, you should see a table similar to:
 ./SoftwareFaults/DataCorruption_Data 		 PASS
 ./SoftwareFaults/NoDrain_MPI 		 PASS
 ```
-This result table also listed all the injection test cases included in this test suite. All the injection test cases are grouped into three categories: **HardwareFaults**, **SoftwareFaults** and **BatchMode** and placed under three directories respectively. HardwareFaults/ contains several custom fault injection configurations to simulate hardware faults. SoftwareFaults/ contains tests for all the software failures supported by LLFI. BatchMode/ contains tests for batch mode LLFI commands, which is designed to simulate a list of software failures one by one. All of these three folders are placed under `<LLFI_DST_ROOT>/test_suite/`.
+This result table also listed all the injection test cases included in this test suite. All the injection test cases are grouped into three categories: **HardwareFaults**, **SoftwareFaults** and **BatchMode** and placed under three directories respectively. HardwareFaults/ contains several custom fault injection configurations to simulate hardware faults. SoftwareFaults/ contains tests for all the software failures supported by LLTFI. BatchMode/ contains tests for batch mode LLTFI commands, which is designed to simulate a list of software failures one by one. All of these three folders are placed under `<LLFI_DST_ROOT>/test_suite/`.
 
 ###Test Trace Propagation Analysis Tools:
-Trace propagation analysis tools are placed under `<LLFI_DST_ROOT>/tools/`. These tools depend on the tracing information generated during fault injections, so we provide already-generated LLFI injection files to test these tools.
+Trace propagation analysis tools are placed under `<LLFI_DST_ROOT>/tools/`. These tools depend on the tracing information generated during fault injections, so we provide already-generated LLTFI injection files to test these tools.
 
 To test tools using test suite, run following commands in your terminal:
 ```

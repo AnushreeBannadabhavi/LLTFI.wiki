@@ -32,9 +32,9 @@ Describes the input necessary to create program instruction traces, and how to u
 Describe how to use auto scan tools of LLTFI to find applicable failure modes and how to use batch mode script to inject a list of software failures.
 
 ### Documentation for some custom fault injection instruction/register selectors and injectors
-* [[How to Use lltfiindex Fault Injection Instruction Selector|How-to-Use-lltfiindex-Fault-Injection-Instruction-Selector]]
+* [[How to Use llfiindex Fault Injection Instruction Selector|How-to-Use-llfiindex-Fault-Injection-Instruction-Selector]]
 
-  Describes a fault injection instruction selector named `lltfiindex`, the instruction selector allows users to specify certain instruction(s) (variable(s)) as fault injection targets and only inject faults to the specified instruction(s).
+  Describes a fault injection instruction selector named `llfiindex`, the instruction selector allows users to specify certain instruction(s) (variable(s)) as fault injection targets and only inject faults to the specified instruction(s).
 
 ## Programming Documentation
 For those who want to develop custom functions to customize LLTFI.
